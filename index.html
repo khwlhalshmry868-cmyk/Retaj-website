@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ريتاج | عالم التقنية والذكاء الاصطناعي</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #090d18;
+    --card: #131b2d;
+    --card2: #19243a;
+    --gold: #e8bd69;
+    --purple: #a78bfa;
+    --white: #f7f5ff;
+    --muted: #b3bbcf;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(9,13,24,.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(232,189,105,.2);
+}
+
+nav {
+    max-width: 1250px;
+    margin: auto;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px;
+    justify-content: center;
+}
+
+.nav-links a {
+    font-size: 12px;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    min-height: 620px;
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background:
+    radial-gradient(circle at 15% 40%, rgba(123,97,219,.22), transparent 35%),
+    radial-gradient(circle at 85% 15%, rgba(232,189,105,.12), transparent 30%);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 85px);
+    color: var(--gold);
+    line-height: 1.3;
+}
+
+.hero h2 {
+    font-size: clamp(22px, 4vw, 36px);
+    margin: 10px 0 20px;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 2.2;
+    max-width: 570px;
+}
+
+.main-btn {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 13px 30px;
+    background: linear-gradient(120deg, #e8bd69, #f6d99a);
+    color: #101522;
+    font-weight: 800;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px #e8bd6940;
+}
+
+.hero-art {
+    width: min(350px, 100%);
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 35px #a78bfa55);
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+section {
+    padding: 85px 8%;
+    scroll-margin-top: 80px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title span {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    margin-top: 10px;
+}
+
+.section-title p {
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+.intro {
+    background: #0d1424;
+}
+
+.intro-box {
+    max-width: 900px;
+    margin: auto;
+    padding: 35px;
+    border: 1px solid #ffffff16;
+    background: linear-gradient(135deg, #19243a, #101827);
+    border-radius: 22px;
+    line-height: 2.5;
+    color: var(--muted);
+    text-align: center;
+}
+
+.intro-box h3 {
+    color: var(--gold);
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.cards {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: linear-gradient(145deg, var(--card2), var(--card));
+    border: 1px solid #ffffff12;
+    border-radius: 20px;
+    padding: 30px 24px;
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-9px);
+    border-color: var(--gold);
+    box-shadow: 0 15px 35px #0005;
+}
+
+.card .icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.card h3 {
+    color: var(--gold);
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    line-height: 2;
+    font-size: 14px;
+}
+
+.number-list, .bullet-list {
+    max-width: 850px;
+    margin: auto;
+    background: var(--card);
+    padding: 35px 55px;
+    border-radius: 20px;
+    border: 1px solid #ffffff12;
+    line-height: 3;
+    color: var(--muted);
+}
+
+.number-list li::marker,
+.bullet-list li::marker {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.fields {
+    background: #0d1424;
+}
+
+.platform {
+    text-align: center;
+    background:
+    radial-gradient(circle at 50% 50%, #a78bfa20, transparent 55%);
+}
+
+.satr-box {
+    max-width: 850px;
+    margin: auto;
+    padding: 50px 25px;
+    background: linear-gradient(140deg, #1d2340, #111a2d);
+    border: 1px solid #a78bfa55;
+    border-radius: 25px;
+}
+
+.satr-box .icon {
+    font-size: 55px;
+}
+
+.satr-box h2 {
+    color: var(--gold);
+    font-size: clamp(22px, 4vw, 35px);
+    margin: 15px 0;
+}
+
+.satr-box p {
+    color: var(--muted);
+    line-height: 2;
+}
+
+.satr-btn {
+    display: inline-block;
+    margin-top: 25px;
+    background: #a78bfa;
+    color: #111426;
+    padding: 13px 28px;
+    border-radius: 12px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.satr-btn:hover {
+    transform: scale(1.06);
+}
+
+.resources {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.resource {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    border: 1px solid #ffffff15;
+}
+
+.resource h3 {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.resource p {
+    color: var(--muted);
+    line-height: 2;
+    font-size: 14px;
+}
+
+.resource a {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 5px;
+}
+
+.video-section {
+    background: #0d1424;
+}
+
+.video-container {
+    max-width: 850px;
+    margin: auto;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid #e8bd6944;
+    box-shadow: 0 15px 45px #0007;
+}
+
+.video-container iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    border: 0;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    border-top: 1px solid #ffffff15;
+    color: var(--muted);
+    line-height: 2;
+}
+
+footer strong {
+    color: var(--gold);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 800px) {
+    nav {
+        flex-direction: column;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 65px;
+    }
+
+    .hero-art {
+        max-width: 260px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <div class="logo">RETAAJ ✦</div>
+
+    <div class="nav-links">
+        <a href="#home">⌂ الرئيسية</a>
+        <a href="#about">✧ التقنية</a>
+        <a href="#benefits">✦ الفوائد</a>
+        <a href="#fields">◈ المجالات</a>
+        <a href="#education">🎓 التعليم</a>
+        <a href="#medicine">✚ الطب</a>
+        <a href="#industry">⚙ الصناعة</a>
+        <a href="#robot">🤖 الروبوت</a>
+        <a href="#w3schools">💻 W3Schools</a>
+        <a href="#satr">📚 سطر</a>
+        <a href="#video">▶ الفيديو</a>
+    </div>
+</nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">THE FUTURE IS NOW</span>
+        <h1>ريتاج</h1>
+        <h2>التقنية والذكاء الاصطناعي</h2>
+        <p>
+            رحلة إلى عالم الابتكار والتطور، حيث تلتقي التقنية
+            بالإبداع لتصنع مستقبلًا أكثر ذكاءً وتقدمًا.
+            اكتشفي كيف يغير الذكاء الاصطناعي عالمنا!
+        </p>
+        <a href="#about" class="main-btn">اكتشفي العالم ←</a>
+    </div>
+
+    <div class="hero-art">
+        <svg viewBox="0 0 350 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم روبوت تعليمي">
+            <defs>
+                <linearGradient id="robotColor" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#c4b5fd"/>
+                    <stop offset="100%" stop-color="#7661c8"/>
+                </linearGradient>
+            </defs>
+            <circle cx="175" cy="175" r="150" fill="#a78bfa" opacity=".08"/>
+            <circle cx="175" cy="175" r="120" fill="none" stroke="#e8bd69" stroke-width="2" opacity=".5"/>
+            <path d="M175 28 V60 M160 28 H190" stroke="#e8bd69" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="175" cy="65" r="10" fill="#e8bd69"/>
+            <rect x="75" y="95" width="200" height="155" rx="45" fill="url(#robotColor)" stroke="#e8bd69" stroke-width="4"/>
+            <rect x="95" y="115" width="160" height="100" rx="30" fill="#10182b"/>
+            <circle cx="140" cy="160" r="15" fill="#e8bd69"/>
+            <circle cx="210" cy="160" r="15" fill="#e8bd69"/>
+            <path d="M145 190 Q175 212 205 190" fill="none" stroke="#a78bfa" stroke-width="6" stroke-linecap="round"/>
+            <rect x="135" y="250" width="80" height="22" rx="10" fill="#e8bd69"/>
+            <path d="M75 150 H45 M275 150 H305" stroke="#e8bd69" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="35" cy="150" r="12" fill="#a78bfa"/>
+            <circle cx="315" cy="150" r="12" fill="#a78bfa"/>
+            <path d="M120 272 L105 300 M230 272 L245 300" stroke="#a78bfa" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="105" cy="305" r="10" fill="#e8bd69"/>
+            <circle cx="245" cy="305" r="10" fill="#e8bd69"/>
+        </svg>
+    </div>
+</section>
+
+<section class="intro reveal" id="about">
+    <div class="section-title">
+        <span>DISCOVER TECHNOLOGY</span>
+        <h2>ما هي التقنية؟</h2>
+    </div>
+
+    <div class="intro-box">
+        <h3>التقنية والذكاء الاصطناعي</h3>
+        <p>
+            أصبحت التقنية جزءًا أساسيًا من حياتنا اليومية، فهي تساعدنا
+            على التواصل والتعلم وإنجاز الأعمال بسرعة وسهولة.
+            ويعد الذكاء الاصطناعي من أهم التطورات التقنية الحديثة،
+            إذ يمكّن الأجهزة والبرامج من تحليل المعلومات والتعلم
+            والمساعدة في حل المشكلات بطرق مبتكرة.
+        </p>
+    </div>
+</section>
+
+<section class="reveal" id="benefits">
+    <div class="section-title">
+        <span>SMART ADVANTAGES</span>
+        <h2>فوائد الذكاء الاصطناعي</h2>
+        <p>كيف يجعل الذكاء الاصطناعي حياتنا أفضل؟</p>
+    </div>
+
+    <ol class="number-list">
+        <li>توفير الوقت والجهد من خلال إنجاز المهام بسرعة.</li>
+        <li>تحليل كميات كبيرة من البيانات والمساعدة في اتخاذ القرارات.</li>
+        <li>تطوير الخدمات وتحسين جودة الحياة في مجالات متعددة.</li>
+    </ol>
+</section>
+
+<section class="fields reveal" id="fields">
+    <div class="section-title">
+        <span>AI APPLICATIONS</span>
+        <h2>مجالات استخدام الذكاء الاصطناعي</h2>
+    </div>
+
+    <ul class="bullet-list">
+        <li>التعليم والتعلم الذكي.</li>
+        <li>الطب والرعاية الصحية.</li>
+        <li>الصناعة والإنتاج.</li>
+    </ul>
+</section>
+
+<section class="reveal" id="education">
+    <div class="section-title">
+        <span>01 / EDUCATION</span>
+        <h2>الذكاء الاصطناعي في التعليم</h2>
+        <p>تعلم أكثر ذكاءً وتفاعلًا</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <span class="icon">🎓</span>
+            <h3>التعلم الشخصي</h3>
+            <p>يساعد على تقديم محتوى تعليمي يناسب مستوى كل طالب واحتياجاته.</p>
+        </div>
+        <div class="card">
+            <span class="icon">📖</span>
+            <h3>المساعدة التعليمية</h3>
+            <p>يساعد الطلاب على فهم المعلومات والتدرب على المهارات المختلفة.</p>
+        </div>
+    </div>
+</section>
+
+<section class="fields reveal" id="medicine">
+    <div class="section-title">
+        <span>02 / MEDICINE</span>
+        <h2>الذكاء الاصطناعي في الطب</h2>
+        <p>تقنيات تدعم الرعاية الصحية</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <span class="icon">🩺</span>
+            <h3>تحليل الصور الطبية</h3>
+            <p>يساعد المختصين على تحليل الصور الطبية واكتشاف مؤشرات قد تحتاج إلى متابعة.</p>
+        </div>
+        <div class="card">
+            <span class="icon">🧬</span>
+            <h3>دعم الأبحاث</h3>
+            <p>يساعد الباحثين على دراسة البيانات الطبية وتطوير الأبحاث العلمية.</p>
+        </div>
+    </div>
+</section>
+
+<section class="reveal" id="industry">
+    <div class="section-title">
+        <span>03 / INDUSTRY</span>
+        <h2>الذكاء الاصطناعي في الصناعة</h2>
+        <p>مصانع أكثر تطورًا وكفاءة</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <span class="icon">🏭</span>
+            <h3>الإنتاج الذكي</h3>
+            <p>يساعد على تنظيم عمليات الإنتاج وتحسين كفاءة العمل.</p>
+        </div>
+        <div class="card">
+            <span class="icon">⚙️</span>
+            <h3>الصيانة التنبؤية</h3>
+            <p>يساعد على تحليل أداء الآلات والتنبؤ بالحاجة إلى صيانتها.</p>
+        </div>
+    </div>
+</section>
+
+<section class="fields reveal" id="robot">
+    <div class="section-title">
+        <span>ROBOTICS</span>
+        <h2>الروبوتات التعليمية</h2>
+        <p>التعلم من خلال الابتكار والتجربة</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <span class="icon">🤖</span>
+            <h3>ما الروبوت التعليمي؟</h3>
+            <p>هو روبوت يستخدم في التعليم لمساعدة الطلاب على فهم البرمجة والعلوم والتقنية بطريقة عملية.</p>
+        </div>
+        <div class="card">
+            <span class="icon">💡</span>
+            <h3>ماذا نتعلم منه؟</h3>
+            <p>نتعلم التفكير المنطقي وحل المشكلات والإبداع والعمل على المشاريع التقنية.</p>
+        </div>
+    </div>
+</section>
+
+<section class="platform reveal" id="satr">
+    <div class="section-title">
+        <span>LEARN TO CODE</span>
+        <h2>منصة سطر التعليمية</h2>
+    </div>
+
+    <div class="satr-box">
+        <div class="icon">💻</div>
+        <h2>أكبر وأفضل منصة لتعليم البرمجة</h2>
+        <p>
+            منصة سطر تقدم محتوى تعليميًا في مجالات البرمجة والتقنية،
+            وتساعد المتعلمين على اكتساب مهارات رقمية وبناء مستقبلهم التقني.
+        </p>
+        <a href="https://satr.tuwaiq.edu.sa/" target="_blank" rel="noopener noreferrer" class="satr-btn">
+            اكتشفي منصة سطر ←
+        </a>
+    </div>
+</section>
+
+<section class="reveal" id="w3schools">
+    <div class="section-title">
+        <span>CODING RESOURCES</span>
+        <h2>تعلمي البرمجة بنفسك</h2>
+    </div>
+
+    <div class="resources">
+        <div class="resource">
+            <h3>W3Schools</h3>
+            <p>منصة تعليمية تقدم دروسًا وأمثلة تطبيقية لتعلم HTML ولغات وتقنيات الويب.</p>
+            <a href="https://www.w3schools.com/html/" target="_blank" rel="noopener noreferrer">
+                تعلمي HTML الآن ←
+            </a>
+        </div>
+        <div class="resource">
+            <h3>HTML</h3>
+            <p>لغة ترميز تستخدم لبناء هيكل صفحات الويب وتنظيم محتواها.</p>
+            <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer">
+                اكتشفي HTML ←
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="video-section reveal" id="video">
+    <div class="section-title">
+        <span>WATCH & LEARN</span>
+        <h2>فيديو تعليمي عن HTML</h2>
+        <p>شاهدي شرحًا يساعدك على فهم أساسيات بناء صفحات الويب.</p>
+    </div>
+
+    <div class="video-container">
+        <iframe
+            src="https://www.youtube.com/embed/UB1O30fR-EE"
+            title="HTML Tutorial"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>صُنع بشغف نحو المستقبل ✦</p>
+    <p>إعداد الطالبة: <strong>ريتاج</strong></p>
+    <p>التقنية اليوم... تصنع مستقبل الغد.</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(section => {
+    observer.observe(section);
+});
+</script>
+
+</body>
+</html>
